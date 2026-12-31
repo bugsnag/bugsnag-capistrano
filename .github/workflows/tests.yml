@@ -4,15 +4,19 @@ on: [push, pull_request]
 
 jobs:
   specs:
-    runs-on: ubuntu-latest
+    # Pinned: Ruby 2.0-2.2 have no builds on ubuntu-26.04 (ubuntu-latest).
+    # Drop those versions from the matrix before moving off ubuntu-24.04, or when
+    # GitHub retires the ubuntu-24.04 image.
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
-        # Ruby 2.0-2.2 can no longer be installed on the ubuntu-latest runner
-        ruby-version: ['2.3', '2.4', '2.5', '2.6', '2.7', '3.0']
+        ruby-version: ['2.0', '2.1', '2.2', '2.3', '2.4', '2.5', '2.6', '2.7', '3.0']
         use-capistrano-2: ['false']
         include:
-          - ruby-version: '2.3'
+          - ruby-version: '2.0'
+            use-capistrano-2: 'true'
+          - ruby-version: '2.1'
             use-capistrano-2: 'true'
 
     env:
@@ -27,6 +31,8 @@ jobs:
         with:
           ruby-version: ${{ matrix.ruby-version }}
           bundler-cache: true
+          # bump to invalidate the cached gems
+          cache-version: 1
 
       - run: bundle info capistrano
 
