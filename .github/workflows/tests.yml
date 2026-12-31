@@ -8,12 +8,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        ruby-version: ['2.0', '2.1', '2.2', '2.3', '2.4', '2.5', '2.6', '2.7', '3.0']
+        # Ruby 2.0-2.2 can no longer be installed on the ubuntu-latest runner
+        ruby-version: ['2.3', '2.4', '2.5', '2.6', '2.7', '3.0']
         use-capistrano-2: ['false']
         include:
-          - ruby-version: '2.0'
-            use-capistrano-2: 'true'
-          - ruby-version: '2.1'
+          - ruby-version: '2.3'
             use-capistrano-2: 'true'
 
     env:
