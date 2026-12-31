@@ -5,7 +5,8 @@ group :test, optional: true do
   gem 'rspec'
   gem 'rdoc'
   gem 'pry'
-  gem 'addressable', RUBY_VERSION < '2.2' ? '2.8.0' : '2.9.0'
+  # addressable 2.8.1+ needs Ruby 2.2; 2.10.0 fixes the advisories still open on 2.9.x
+  gem 'addressable', RUBY_VERSION >= '2.2' ? '~> 2.10' : '2.8.0'
   gem 'webmock', RUBY_VERSION <= '1.9.3' ? '2.3.2': '>2.3.2'
   gem 'capistrano', ENV['CAP_2_TEST'] == 'true' ? '~> 2.15.0': '~> 3.9.0'
 
