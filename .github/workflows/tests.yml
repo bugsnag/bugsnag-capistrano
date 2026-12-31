@@ -31,6 +31,8 @@ jobs:
         with:
           ruby-version: ${{ matrix.ruby-version }}
           bundler-cache: true
+          # bump to invalidate the cached gems
+          cache-version: 1
 
       - run: bundle info capistrano
 
