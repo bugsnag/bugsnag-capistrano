@@ -16,6 +16,9 @@ group :test, optional: true do
   gem 'psych', '< 5.0' if RUBY_VERSION < '2.6'
   # i18n added a call to Module#using in 1.3.0, which doesn't exist until Ruby 2.1
   gem 'i18n', '< 1.3.0' if RUBY_VERSION == '2.0.0'
+
+  # net-scp 4.1.1 and 4.1.2 need Ruby 2.5 but don't declare it (used by Capistrano 2)
+  gem 'net-scp', '< 4.1.1' if RUBY_VERSION < '2.5'
 end
 
 gemspec
